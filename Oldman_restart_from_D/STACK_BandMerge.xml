@@ -1,0 +1,48 @@
+<graph id="Graph">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_B_groups\B2_G1_Deb_Sub.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="Read(2)">
+    <operator>Read</operator>
+    <sources></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_B_groups\B2_G2_Deb_Sub.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="Read(3)">
+    <operator>Read</operator>
+    <sources></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_B_groups\B2_G3_Deb_Sub.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="BandMerge">
+    <operator>BandMerge</operator>
+    <sources>
+      <sourceProduct refid="Read"/>
+      <sourceProduct.1 refid="Read(2)"/>
+      <sourceProduct.2 refid="Read(3)"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <geographicError>1.0E-5</geographicError>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="BandMerge"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_B_groups\B2_ALL_144dates_Deb_Sub.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>

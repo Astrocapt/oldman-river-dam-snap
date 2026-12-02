@@ -1,0 +1,179 @@
+<graph id="Graph">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${sbasOut}</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="Read(2)">
+    <operator>Read</operator>
+    <sources></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${ifgIn}</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="BandMaths">
+    <operator>BandMaths</operator>
+    <sources>
+      <sourceProduct refid="Read(2)"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <targetBands>
+        <targetBand>
+          <name>frac_pairs_used</name>
+          <type>float32</type>
+          <expression>((coh_IW2_VV_26Feb2017_10Mar2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_26Feb2017_22Mar2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_10Mar2017_22Mar2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_10Mar2017_03Apr2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_22Mar2017_03Apr2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_22Mar2017_15Apr2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_03Apr2017_15Apr2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_03Apr2017_27Apr2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_15Apr2017_27Apr2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_15Apr2017_09May2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_27Apr2017_09May2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_27Apr2017_21May2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_09May2017_21May2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_09May2017_02Jun2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_21May2017_02Jun2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_21May2017_14Jun2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_02Jun2017_14Jun2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_02Jun2017_26Jun2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_14Jun2017_26Jun2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_14Jun2017_08Jul2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_26Jun2017_08Jul2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_26Jun2017_20Jul2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_08Jul2017_20Jul2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_08Jul2017_01Aug2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_20Jul2017_01Aug2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_20Jul2017_13Aug2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_01Aug2017_13Aug2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_01Aug2017_25Aug2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_13Aug2017_25Aug2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_13Aug2017_06Sep2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_25Aug2017_06Sep2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_25Aug2017_18Sep2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_06Sep2017_18Sep2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_06Sep2017_30Sep2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_18Sep2017_30Sep2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_18Sep2017_12Oct2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_30Sep2017_12Oct2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_30Sep2017_24Oct2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_12Oct2017_24Oct2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_12Oct2017_17Nov2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_24Oct2017_17Nov2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_24Oct2017_29Nov2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17Nov2017_29Nov2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17Nov2017_11Dec2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_29Nov2017_11Dec2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_29Nov2017_23Dec2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11Dec2017_23Dec2017 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11Dec2017_04Jan2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23Dec2017_04Jan2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23Dec2017_16Jan2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04Jan2018_16Jan2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04Jan2018_28Jan2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16Jan2018_28Jan2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16Jan2018_09Feb2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_28Jan2018_09Feb2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_28Jan2018_21Feb2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_09Feb2018_21Feb2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_09Feb2018_05Mar2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_21Feb2018_05Mar2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_21Feb2018_17Mar2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_05Mar2018_17Mar2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_05Mar2018_29Mar2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17Mar2018_29Mar2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17Mar2018_10Apr2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_29Mar2018_10Apr2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_29Mar2018_22Apr2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_10Apr2018_22Apr2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_10Apr2018_04May2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_22Apr2018_04May2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_22Apr2018_16May2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04May2018_16May2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04May2018_28May2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16May2018_28May2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16May2018_09Jun2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_28May2018_09Jun2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_28May2018_21Jun2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_09Jun2018_21Jun2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_09Jun2018_03Jul2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_21Jun2018_03Jul2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_21Jun2018_15Jul2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_03Jul2018_15Jul2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_03Jul2018_27Jul2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_15Jul2018_27Jul2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_15Jul2018_08Aug2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_27Jul2018_08Aug2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_27Jul2018_20Aug2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_08Aug2018_20Aug2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_08Aug2018_01Sep2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_20Aug2018_01Sep2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_20Aug2018_13Sep2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_01Sep2018_13Sep2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_01Sep2018_25Sep2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_13Sep2018_25Sep2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_13Sep2018_07Oct2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_25Sep2018_07Oct2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_25Sep2018_19Oct2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_07Oct2018_19Oct2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_07Oct2018_31Oct2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_19Oct2018_31Oct2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_19Oct2018_12Nov2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_31Oct2018_12Nov2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_31Oct2018_24Nov2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_12Nov2018_24Nov2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_12Nov2018_06Dec2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_24Nov2018_06Dec2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_24Nov2018_18Dec2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_06Dec2018_18Dec2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_06Dec2018_30Dec2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_18Dec2018_30Dec2018 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_18Dec2018_11Jan2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_30Dec2018_11Jan2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_30Dec2018_23Jan2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11Jan2019_23Jan2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11Jan2019_04Feb2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23Jan2019_04Feb2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23Jan2019_16Feb2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04Feb2019_16Feb2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04Feb2019_12Mar2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16Feb2019_12Mar2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16Feb2019_24Mar2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_12Mar2019_24Mar2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_12Mar2019_05Apr2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_24Mar2019_05Apr2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_24Mar2019_17Apr2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_05Apr2019_17Apr2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_05Apr2019_29Apr2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17Apr2019_29Apr2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17Apr2019_11May2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_29Apr2019_11May2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_29Apr2019_23May2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11May2019_23May2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11May2019_04Jun2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23May2019_04Jun2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23May2019_16Jun2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04Jun2019_16Jun2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04Jun2019_28Jun2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16Jun2019_28Jun2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16Jun2019_10Jul2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_28Jun2019_10Jul2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_28Jun2019_22Jul2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_10Jul2019_22Jul2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_10Jul2019_03Aug2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_22Jul2019_03Aug2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_22Jul2019_15Aug2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_03Aug2019_15Aug2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_03Aug2019_27Aug2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_15Aug2019_27Aug2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_15Aug2019_08Sep2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_27Aug2019_08Sep2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_27Aug2019_20Sep2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_08Sep2019_20Sep2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_08Sep2019_02Oct2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_20Sep2019_02Oct2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_20Sep2019_14Oct2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_02Oct2019_14Oct2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_02Oct2019_26Oct2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_14Oct2019_26Oct2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_14Oct2019_07Nov2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_26Oct2019_07Nov2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_26Oct2019_19Nov2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_07Nov2019_19Nov2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_07Nov2019_01Dec2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_19Nov2019_01Dec2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_19Nov2019_13Dec2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_01Dec2019_13Dec2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_01Dec2019_25Dec2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_13Dec2019_25Dec2019 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_13Dec2019_06Jan2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_25Dec2019_06Jan2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_25Dec2019_18Jan2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_06Jan2020_18Jan2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_06Jan2020_30Jan2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_18Jan2020_30Jan2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_18Jan2020_11Feb2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_30Jan2020_11Feb2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_30Jan2020_23Feb2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11Feb2020_23Feb2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11Feb2020_06Mar2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23Feb2020_06Mar2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23Feb2020_18Mar2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_06Mar2020_18Mar2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_06Mar2020_30Mar2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_18Mar2020_30Mar2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_18Mar2020_11Apr2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_30Mar2020_11Apr2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_30Mar2020_23Apr2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11Apr2020_23Apr2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11Apr2020_05May2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23Apr2020_05May2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23Apr2020_17May2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_05May2020_17May2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_05May2020_29May2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17May2020_29May2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17May2020_10Jun2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_29May2020_10Jun2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_29May2020_22Jun2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_10Jun2020_22Jun2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_10Jun2020_04Jul2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_22Jun2020_04Jul2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_22Jun2020_16Jul2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04Jul2020_16Jul2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04Jul2020_28Jul2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16Jul2020_28Jul2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16Jul2020_09Aug2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_28Jul2020_09Aug2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_28Jul2020_21Aug2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_09Aug2020_21Aug2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_09Aug2020_02Sep2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_21Aug2020_02Sep2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_21Aug2020_14Sep2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_02Sep2020_14Sep2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_02Sep2020_26Sep2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_14Sep2020_26Sep2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_14Sep2020_08Oct2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_26Sep2020_08Oct2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_26Sep2020_20Oct2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_08Oct2020_20Oct2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_08Oct2020_01Nov2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_20Oct2020_01Nov2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_20Oct2020_13Nov2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_01Nov2020_13Nov2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_01Nov2020_25Nov2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_13Nov2020_25Nov2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_13Nov2020_07Dec2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_25Nov2020_07Dec2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_25Nov2020_19Dec2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_07Dec2020_19Dec2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_07Dec2020_31Dec2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_19Dec2020_31Dec2020 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_19Dec2020_12Jan2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_31Dec2020_12Jan2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_31Dec2020_24Jan2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_12Jan2021_24Jan2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_12Jan2021_17Feb2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_24Jan2021_17Feb2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_24Jan2021_01Mar2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17Feb2021_01Mar2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17Feb2021_13Mar2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_01Mar2021_13Mar2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_01Mar2021_25Mar2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_13Mar2021_25Mar2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_13Mar2021_06Apr2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_25Mar2021_06Apr2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_25Mar2021_18Apr2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_06Apr2021_18Apr2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_06Apr2021_30Apr2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_18Apr2021_30Apr2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_18Apr2021_12May2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_30Apr2021_12May2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_30Apr2021_24May2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_12May2021_24May2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_12May2021_05Jun2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_24May2021_05Jun2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_24May2021_17Jun2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_05Jun2021_17Jun2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_05Jun2021_29Jun2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17Jun2021_29Jun2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_17Jun2021_11Jul2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_29Jun2021_11Jul2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_29Jun2021_23Jul2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11Jul2021_23Jul2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_11Jul2021_04Aug2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23Jul2021_04Aug2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_23Jul2021_16Aug2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04Aug2021_16Aug2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_04Aug2021_28Aug2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16Aug2021_28Aug2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_16Aug2021_09Sep2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_28Aug2021_09Sep2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_28Aug2021_21Sep2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_09Sep2021_21Sep2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_09Sep2021_03Oct2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_21Sep2021_03Oct2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_21Sep2021_15Oct2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_03Oct2021_15Oct2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_03Oct2021_27Oct2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_15Oct2021_27Oct2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_15Oct2021_08Nov2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_27Oct2021_08Nov2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_27Oct2021_20Nov2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_08Nov2021_20Nov2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_08Nov2021_02Dec2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_20Nov2021_02Dec2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_20Nov2021_14Dec2021 &gt;= 0.3 ? 1 : 0) + (coh_IW2_VV_02Dec2021_14Dec2021 &gt;= 0.3 ? 1 : 0)) / 285.0</expression>
+          <description>fraction of the 285 pairs with coherence &gt;= 0.3 (the pairs SBAS kept)</description>
+          <noDataValue>NaN</noDataValue>
+        </targetBand>
+        <targetBand>
+          <name>mean_coherence</name>
+          <type>float32</type>
+          <expression>(coh_IW2_VV_26Feb2017_10Mar2017 + coh_IW2_VV_26Feb2017_22Mar2017 + coh_IW2_VV_10Mar2017_22Mar2017 + coh_IW2_VV_10Mar2017_03Apr2017 + coh_IW2_VV_22Mar2017_03Apr2017 + coh_IW2_VV_22Mar2017_15Apr2017 + coh_IW2_VV_03Apr2017_15Apr2017 + coh_IW2_VV_03Apr2017_27Apr2017 + coh_IW2_VV_15Apr2017_27Apr2017 + coh_IW2_VV_15Apr2017_09May2017 + coh_IW2_VV_27Apr2017_09May2017 + coh_IW2_VV_27Apr2017_21May2017 + coh_IW2_VV_09May2017_21May2017 + coh_IW2_VV_09May2017_02Jun2017 + coh_IW2_VV_21May2017_02Jun2017 + coh_IW2_VV_21May2017_14Jun2017 + coh_IW2_VV_02Jun2017_14Jun2017 + coh_IW2_VV_02Jun2017_26Jun2017 + coh_IW2_VV_14Jun2017_26Jun2017 + coh_IW2_VV_14Jun2017_08Jul2017 + coh_IW2_VV_26Jun2017_08Jul2017 + coh_IW2_VV_26Jun2017_20Jul2017 + coh_IW2_VV_08Jul2017_20Jul2017 + coh_IW2_VV_08Jul2017_01Aug2017 + coh_IW2_VV_20Jul2017_01Aug2017 + coh_IW2_VV_20Jul2017_13Aug2017 + coh_IW2_VV_01Aug2017_13Aug2017 + coh_IW2_VV_01Aug2017_25Aug2017 + coh_IW2_VV_13Aug2017_25Aug2017 + coh_IW2_VV_13Aug2017_06Sep2017 + coh_IW2_VV_25Aug2017_06Sep2017 + coh_IW2_VV_25Aug2017_18Sep2017 + coh_IW2_VV_06Sep2017_18Sep2017 + coh_IW2_VV_06Sep2017_30Sep2017 + coh_IW2_VV_18Sep2017_30Sep2017 + coh_IW2_VV_18Sep2017_12Oct2017 + coh_IW2_VV_30Sep2017_12Oct2017 + coh_IW2_VV_30Sep2017_24Oct2017 + coh_IW2_VV_12Oct2017_24Oct2017 + coh_IW2_VV_12Oct2017_17Nov2017 + coh_IW2_VV_24Oct2017_17Nov2017 + coh_IW2_VV_24Oct2017_29Nov2017 + coh_IW2_VV_17Nov2017_29Nov2017 + coh_IW2_VV_17Nov2017_11Dec2017 + coh_IW2_VV_29Nov2017_11Dec2017 + coh_IW2_VV_29Nov2017_23Dec2017 + coh_IW2_VV_11Dec2017_23Dec2017 + coh_IW2_VV_11Dec2017_04Jan2018 + coh_IW2_VV_23Dec2017_04Jan2018 + coh_IW2_VV_23Dec2017_16Jan2018 + coh_IW2_VV_04Jan2018_16Jan2018 + coh_IW2_VV_04Jan2018_28Jan2018 + coh_IW2_VV_16Jan2018_28Jan2018 + coh_IW2_VV_16Jan2018_09Feb2018 + coh_IW2_VV_28Jan2018_09Feb2018 + coh_IW2_VV_28Jan2018_21Feb2018 + coh_IW2_VV_09Feb2018_21Feb2018 + coh_IW2_VV_09Feb2018_05Mar2018 + coh_IW2_VV_21Feb2018_05Mar2018 + coh_IW2_VV_21Feb2018_17Mar2018 + coh_IW2_VV_05Mar2018_17Mar2018 + coh_IW2_VV_05Mar2018_29Mar2018 + coh_IW2_VV_17Mar2018_29Mar2018 + coh_IW2_VV_17Mar2018_10Apr2018 + coh_IW2_VV_29Mar2018_10Apr2018 + coh_IW2_VV_29Mar2018_22Apr2018 + coh_IW2_VV_10Apr2018_22Apr2018 + coh_IW2_VV_10Apr2018_04May2018 + coh_IW2_VV_22Apr2018_04May2018 + coh_IW2_VV_22Apr2018_16May2018 + coh_IW2_VV_04May2018_16May2018 + coh_IW2_VV_04May2018_28May2018 + coh_IW2_VV_16May2018_28May2018 + coh_IW2_VV_16May2018_09Jun2018 + coh_IW2_VV_28May2018_09Jun2018 + coh_IW2_VV_28May2018_21Jun2018 + coh_IW2_VV_09Jun2018_21Jun2018 + coh_IW2_VV_09Jun2018_03Jul2018 + coh_IW2_VV_21Jun2018_03Jul2018 + coh_IW2_VV_21Jun2018_15Jul2018 + coh_IW2_VV_03Jul2018_15Jul2018 + coh_IW2_VV_03Jul2018_27Jul2018 + coh_IW2_VV_15Jul2018_27Jul2018 + coh_IW2_VV_15Jul2018_08Aug2018 + coh_IW2_VV_27Jul2018_08Aug2018 + coh_IW2_VV_27Jul2018_20Aug2018 + coh_IW2_VV_08Aug2018_20Aug2018 + coh_IW2_VV_08Aug2018_01Sep2018 + coh_IW2_VV_20Aug2018_01Sep2018 + coh_IW2_VV_20Aug2018_13Sep2018 + coh_IW2_VV_01Sep2018_13Sep2018 + coh_IW2_VV_01Sep2018_25Sep2018 + coh_IW2_VV_13Sep2018_25Sep2018 + coh_IW2_VV_13Sep2018_07Oct2018 + coh_IW2_VV_25Sep2018_07Oct2018 + coh_IW2_VV_25Sep2018_19Oct2018 + coh_IW2_VV_07Oct2018_19Oct2018 + coh_IW2_VV_07Oct2018_31Oct2018 + coh_IW2_VV_19Oct2018_31Oct2018 + coh_IW2_VV_19Oct2018_12Nov2018 + coh_IW2_VV_31Oct2018_12Nov2018 + coh_IW2_VV_31Oct2018_24Nov2018 + coh_IW2_VV_12Nov2018_24Nov2018 + coh_IW2_VV_12Nov2018_06Dec2018 + coh_IW2_VV_24Nov2018_06Dec2018 + coh_IW2_VV_24Nov2018_18Dec2018 + coh_IW2_VV_06Dec2018_18Dec2018 + coh_IW2_VV_06Dec2018_30Dec2018 + coh_IW2_VV_18Dec2018_30Dec2018 + coh_IW2_VV_18Dec2018_11Jan2019 + coh_IW2_VV_30Dec2018_11Jan2019 + coh_IW2_VV_30Dec2018_23Jan2019 + coh_IW2_VV_11Jan2019_23Jan2019 + coh_IW2_VV_11Jan2019_04Feb2019 + coh_IW2_VV_23Jan2019_04Feb2019 + coh_IW2_VV_23Jan2019_16Feb2019 + coh_IW2_VV_04Feb2019_16Feb2019 + coh_IW2_VV_04Feb2019_12Mar2019 + coh_IW2_VV_16Feb2019_12Mar2019 + coh_IW2_VV_16Feb2019_24Mar2019 + coh_IW2_VV_12Mar2019_24Mar2019 + coh_IW2_VV_12Mar2019_05Apr2019 + coh_IW2_VV_24Mar2019_05Apr2019 + coh_IW2_VV_24Mar2019_17Apr2019 + coh_IW2_VV_05Apr2019_17Apr2019 + coh_IW2_VV_05Apr2019_29Apr2019 + coh_IW2_VV_17Apr2019_29Apr2019 + coh_IW2_VV_17Apr2019_11May2019 + coh_IW2_VV_29Apr2019_11May2019 + coh_IW2_VV_29Apr2019_23May2019 + coh_IW2_VV_11May2019_23May2019 + coh_IW2_VV_11May2019_04Jun2019 + coh_IW2_VV_23May2019_04Jun2019 + coh_IW2_VV_23May2019_16Jun2019 + coh_IW2_VV_04Jun2019_16Jun2019 + coh_IW2_VV_04Jun2019_28Jun2019 + coh_IW2_VV_16Jun2019_28Jun2019 + coh_IW2_VV_16Jun2019_10Jul2019 + coh_IW2_VV_28Jun2019_10Jul2019 + coh_IW2_VV_28Jun2019_22Jul2019 + coh_IW2_VV_10Jul2019_22Jul2019 + coh_IW2_VV_10Jul2019_03Aug2019 + coh_IW2_VV_22Jul2019_03Aug2019 + coh_IW2_VV_22Jul2019_15Aug2019 + coh_IW2_VV_03Aug2019_15Aug2019 + coh_IW2_VV_03Aug2019_27Aug2019 + coh_IW2_VV_15Aug2019_27Aug2019 + coh_IW2_VV_15Aug2019_08Sep2019 + coh_IW2_VV_27Aug2019_08Sep2019 + coh_IW2_VV_27Aug2019_20Sep2019 + coh_IW2_VV_08Sep2019_20Sep2019 + coh_IW2_VV_08Sep2019_02Oct2019 + coh_IW2_VV_20Sep2019_02Oct2019 + coh_IW2_VV_20Sep2019_14Oct2019 + coh_IW2_VV_02Oct2019_14Oct2019 + coh_IW2_VV_02Oct2019_26Oct2019 + coh_IW2_VV_14Oct2019_26Oct2019 + coh_IW2_VV_14Oct2019_07Nov2019 + coh_IW2_VV_26Oct2019_07Nov2019 + coh_IW2_VV_26Oct2019_19Nov2019 + coh_IW2_VV_07Nov2019_19Nov2019 + coh_IW2_VV_07Nov2019_01Dec2019 + coh_IW2_VV_19Nov2019_01Dec2019 + coh_IW2_VV_19Nov2019_13Dec2019 + coh_IW2_VV_01Dec2019_13Dec2019 + coh_IW2_VV_01Dec2019_25Dec2019 + coh_IW2_VV_13Dec2019_25Dec2019 + coh_IW2_VV_13Dec2019_06Jan2020 + coh_IW2_VV_25Dec2019_06Jan2020 + coh_IW2_VV_25Dec2019_18Jan2020 + coh_IW2_VV_06Jan2020_18Jan2020 + coh_IW2_VV_06Jan2020_30Jan2020 + coh_IW2_VV_18Jan2020_30Jan2020 + coh_IW2_VV_18Jan2020_11Feb2020 + coh_IW2_VV_30Jan2020_11Feb2020 + coh_IW2_VV_30Jan2020_23Feb2020 + coh_IW2_VV_11Feb2020_23Feb2020 + coh_IW2_VV_11Feb2020_06Mar2020 + coh_IW2_VV_23Feb2020_06Mar2020 + coh_IW2_VV_23Feb2020_18Mar2020 + coh_IW2_VV_06Mar2020_18Mar2020 + coh_IW2_VV_06Mar2020_30Mar2020 + coh_IW2_VV_18Mar2020_30Mar2020 + coh_IW2_VV_18Mar2020_11Apr2020 + coh_IW2_VV_30Mar2020_11Apr2020 + coh_IW2_VV_30Mar2020_23Apr2020 + coh_IW2_VV_11Apr2020_23Apr2020 + coh_IW2_VV_11Apr2020_05May2020 + coh_IW2_VV_23Apr2020_05May2020 + coh_IW2_VV_23Apr2020_17May2020 + coh_IW2_VV_05May2020_17May2020 + coh_IW2_VV_05May2020_29May2020 + coh_IW2_VV_17May2020_29May2020 + coh_IW2_VV_17May2020_10Jun2020 + coh_IW2_VV_29May2020_10Jun2020 + coh_IW2_VV_29May2020_22Jun2020 + coh_IW2_VV_10Jun2020_22Jun2020 + coh_IW2_VV_10Jun2020_04Jul2020 + coh_IW2_VV_22Jun2020_04Jul2020 + coh_IW2_VV_22Jun2020_16Jul2020 + coh_IW2_VV_04Jul2020_16Jul2020 + coh_IW2_VV_04Jul2020_28Jul2020 + coh_IW2_VV_16Jul2020_28Jul2020 + coh_IW2_VV_16Jul2020_09Aug2020 + coh_IW2_VV_28Jul2020_09Aug2020 + coh_IW2_VV_28Jul2020_21Aug2020 + coh_IW2_VV_09Aug2020_21Aug2020 + coh_IW2_VV_09Aug2020_02Sep2020 + coh_IW2_VV_21Aug2020_02Sep2020 + coh_IW2_VV_21Aug2020_14Sep2020 + coh_IW2_VV_02Sep2020_14Sep2020 + coh_IW2_VV_02Sep2020_26Sep2020 + coh_IW2_VV_14Sep2020_26Sep2020 + coh_IW2_VV_14Sep2020_08Oct2020 + coh_IW2_VV_26Sep2020_08Oct2020 + coh_IW2_VV_26Sep2020_20Oct2020 + coh_IW2_VV_08Oct2020_20Oct2020 + coh_IW2_VV_08Oct2020_01Nov2020 + coh_IW2_VV_20Oct2020_01Nov2020 + coh_IW2_VV_20Oct2020_13Nov2020 + coh_IW2_VV_01Nov2020_13Nov2020 + coh_IW2_VV_01Nov2020_25Nov2020 + coh_IW2_VV_13Nov2020_25Nov2020 + coh_IW2_VV_13Nov2020_07Dec2020 + coh_IW2_VV_25Nov2020_07Dec2020 + coh_IW2_VV_25Nov2020_19Dec2020 + coh_IW2_VV_07Dec2020_19Dec2020 + coh_IW2_VV_07Dec2020_31Dec2020 + coh_IW2_VV_19Dec2020_31Dec2020 + coh_IW2_VV_19Dec2020_12Jan2021 + coh_IW2_VV_31Dec2020_12Jan2021 + coh_IW2_VV_31Dec2020_24Jan2021 + coh_IW2_VV_12Jan2021_24Jan2021 + coh_IW2_VV_12Jan2021_17Feb2021 + coh_IW2_VV_24Jan2021_17Feb2021 + coh_IW2_VV_24Jan2021_01Mar2021 + coh_IW2_VV_17Feb2021_01Mar2021 + coh_IW2_VV_17Feb2021_13Mar2021 + coh_IW2_VV_01Mar2021_13Mar2021 + coh_IW2_VV_01Mar2021_25Mar2021 + coh_IW2_VV_13Mar2021_25Mar2021 + coh_IW2_VV_13Mar2021_06Apr2021 + coh_IW2_VV_25Mar2021_06Apr2021 + coh_IW2_VV_25Mar2021_18Apr2021 + coh_IW2_VV_06Apr2021_18Apr2021 + coh_IW2_VV_06Apr2021_30Apr2021 + coh_IW2_VV_18Apr2021_30Apr2021 + coh_IW2_VV_18Apr2021_12May2021 + coh_IW2_VV_30Apr2021_12May2021 + coh_IW2_VV_30Apr2021_24May2021 + coh_IW2_VV_12May2021_24May2021 + coh_IW2_VV_12May2021_05Jun2021 + coh_IW2_VV_24May2021_05Jun2021 + coh_IW2_VV_24May2021_17Jun2021 + coh_IW2_VV_05Jun2021_17Jun2021 + coh_IW2_VV_05Jun2021_29Jun2021 + coh_IW2_VV_17Jun2021_29Jun2021 + coh_IW2_VV_17Jun2021_11Jul2021 + coh_IW2_VV_29Jun2021_11Jul2021 + coh_IW2_VV_29Jun2021_23Jul2021 + coh_IW2_VV_11Jul2021_23Jul2021 + coh_IW2_VV_11Jul2021_04Aug2021 + coh_IW2_VV_23Jul2021_04Aug2021 + coh_IW2_VV_23Jul2021_16Aug2021 + coh_IW2_VV_04Aug2021_16Aug2021 + coh_IW2_VV_04Aug2021_28Aug2021 + coh_IW2_VV_16Aug2021_28Aug2021 + coh_IW2_VV_16Aug2021_09Sep2021 + coh_IW2_VV_28Aug2021_09Sep2021 + coh_IW2_VV_28Aug2021_21Sep2021 + coh_IW2_VV_09Sep2021_21Sep2021 + coh_IW2_VV_09Sep2021_03Oct2021 + coh_IW2_VV_21Sep2021_03Oct2021 + coh_IW2_VV_21Sep2021_15Oct2021 + coh_IW2_VV_03Oct2021_15Oct2021 + coh_IW2_VV_03Oct2021_27Oct2021 + coh_IW2_VV_15Oct2021_27Oct2021 + coh_IW2_VV_15Oct2021_08Nov2021 + coh_IW2_VV_27Oct2021_08Nov2021 + coh_IW2_VV_27Oct2021_20Nov2021 + coh_IW2_VV_08Nov2021_20Nov2021 + coh_IW2_VV_08Nov2021_02Dec2021 + coh_IW2_VV_20Nov2021_02Dec2021 + coh_IW2_VV_20Nov2021_14Dec2021 + coh_IW2_VV_02Dec2021_14Dec2021) / 285.0</expression>
+          <description>mean coherence of the 285 pairs</description>
+          <noDataValue>NaN</noDataValue>
+        </targetBand>
+      </targetBands>
+    </parameters>
+  </node>
+  <node id="BandMerge">
+    <operator>BandMerge</operator>
+    <sources>
+      <sourceProduct refid="Read"/>
+      <sourceProduct.1 refid="BandMaths"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <geographicError>1.0E-5</geographicError>
+    </parameters>
+  </node>
+  <node id="BandMaths(2)">
+    <operator>BandMaths</operator>
+    <sources>
+      <sourceProduct refid="BandMerge"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <targetBands>
+        <targetBand>
+          <name>velocity_masked</name>
+          <type>float32</type>
+          <expression>(frac_pairs_used &gt;= ${fracMin} and temporal_coherence &gt;= ${tcohMin}) ? velocity : NaN</expression>
+          <description>LOS velocity, kept only where frac_pairs_used and temporal_coherence pass the thresholds</description>
+          <unit>mm/year</unit>
+          <noDataValue>NaN</noDataValue>
+        </targetBand>
+        <targetBand>
+          <name>velocity</name>
+          <type>float32</type>
+          <expression>velocity</expression>
+          <description>LOS velocity, unmasked</description>
+          <unit>mm/year</unit>
+          <noDataValue>NaN</noDataValue>
+        </targetBand>
+        <targetBand>
+          <name>velocity_uncertainty</name>
+          <type>float32</type>
+          <expression>velocity_uncertainty</expression>
+          <description>1-sigma velocity uncertainty</description>
+          <unit>mm/year</unit>
+          <noDataValue>NaN</noDataValue>
+        </targetBand>
+        <targetBand>
+          <name>temporal_coherence</name>
+          <type>float32</type>
+          <expression>temporal_coherence</expression>
+          <description>SBAS temporal coherence (on the pairs it kept)</description>
+          <noDataValue>NaN</noDataValue>
+        </targetBand>
+        <targetBand>
+          <name>frac_pairs_used</name>
+          <type>float32</type>
+          <expression>frac_pairs_used</expression>
+          <description>fraction of the 285 pairs with coherence &gt;= 0.3</description>
+          <noDataValue>NaN</noDataValue>
+        </targetBand>
+        <targetBand>
+          <name>mean_coherence</name>
+          <type>float32</type>
+          <expression>mean_coherence</expression>
+          <description>mean coherence of the 285 pairs</description>
+          <noDataValue>NaN</noDataValue>
+        </targetBand>
+      </targetBands>
+    </parameters>
+  </node>
+  <node id="Terrain-Correction">
+    <operator>Terrain-Correction</operator>
+    <sources>
+      <sourceProduct refid="BandMaths(2)"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <sourceBands>velocity_masked,velocity,velocity_uncertainty,temporal_coherence,frac_pairs_used,mean_coherence</sourceBands>
+      <demName>Copernicus 30m Global DEM</demName>
+      <demResamplingMethod>BILINEAR_INTERPOLATION</demResamplingMethod>
+      <imgResamplingMethod>NEAREST_NEIGHBOUR</imgResamplingMethod>
+      <pixelSpacingInMeter>5.0</pixelSpacingInMeter>
+      <mapProjection>EPSG:32612</mapProjection>
+      <nodataValueAtSea>false</nodataValueAtSea>
+      <saveDEM>false</saveDEM>
+      <saveLatLon>false</saveLatLon>
+      <saveSelectedSourceBand>true</saveSelectedSourceBand>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Terrain-Correction"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${tcOut}.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="Write(2)">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Terrain-Correction"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${tcOut}.tif</file>
+      <formatName>GeoTIFF-BigTIFF</formatName>
+    </parameters>
+  </node>
+  <node id="Subset">
+    <operator>Subset</operator>
+    <sources>
+      <sourceProduct refid="Terrain-Correction"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <geoRegion>POLYGON((-113.906 49.562, -113.895 49.562, -113.895 49.569, -113.906 49.569, -113.906 49.562))</geoRegion>
+      <subSamplingX>1</subSamplingX>
+      <subSamplingY>1</subSamplingY>
+      <fullSwath>false</fullSwath>
+      <copyMetadata>true</copyMetadata>
+    </parameters>
+  </node>
+  <node id="Write(3)">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Subset"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${tcOut}_DAM.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="Write(4)">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Subset"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${tcOut}_DAM.tif</file>
+      <formatName>GeoTIFF-BigTIFF</formatName>
+    </parameters>
+  </node>
+</graph>

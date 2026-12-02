@@ -1,0 +1,59 @@
+<graph id="Graph">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_B1_gpt\Oldman_IW2_144dates_Stack.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="BandSelect">
+    <operator>BandSelect</operator>
+    <sources>
+      <sourceProduct refid="Read"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <sourceBands>i_IW2_VV_ref_21May2017,q_IW2_VV_ref_21May2017,i_IW2_VV_sec1_26Feb2017,q_IW2_VV_sec1_26Feb2017,i_IW2_VV_sec2_10Mar2017,q_IW2_VV_sec2_10Mar2017,i_IW2_VV_sec3_22Mar2017,q_IW2_VV_sec3_22Mar2017,i_IW2_VV_sec4_03Apr2017,q_IW2_VV_sec4_03Apr2017,i_IW2_VV_sec5_15Apr2017,q_IW2_VV_sec5_15Apr2017,i_IW2_VV_sec6_27Apr2017,q_IW2_VV_sec6_27Apr2017,i_IW2_VV_sec7_09May2017,q_IW2_VV_sec7_09May2017,i_IW2_VV_sec8_02Jun2017,q_IW2_VV_sec8_02Jun2017,i_IW2_VV_sec9_14Jun2017,q_IW2_VV_sec9_14Jun2017,i_IW2_VV_sec10_26Jun2017,q_IW2_VV_sec10_26Jun2017,i_IW2_VV_sec11_08Jul2017,q_IW2_VV_sec11_08Jul2017,i_IW2_VV_sec12_20Jul2017,q_IW2_VV_sec12_20Jul2017,i_IW2_VV_sec13_01Aug2017,q_IW2_VV_sec13_01Aug2017,i_IW2_VV_sec14_13Aug2017,q_IW2_VV_sec14_13Aug2017,i_IW2_VV_sec15_25Aug2017,q_IW2_VV_sec15_25Aug2017,i_IW2_VV_sec16_06Sep2017,q_IW2_VV_sec16_06Sep2017,i_IW2_VV_sec17_18Sep2017,q_IW2_VV_sec17_18Sep2017,i_IW2_VV_sec18_30Sep2017,q_IW2_VV_sec18_30Sep2017,i_IW2_VV_sec19_12Oct2017,q_IW2_VV_sec19_12Oct2017,i_IW2_VV_sec20_24Oct2017,q_IW2_VV_sec20_24Oct2017,i_IW2_VV_sec21_17Nov2017,q_IW2_VV_sec21_17Nov2017,i_IW2_VV_sec22_29Nov2017,q_IW2_VV_sec22_29Nov2017,i_IW2_VV_sec23_11Dec2017,q_IW2_VV_sec23_11Dec2017,i_IW2_VV_sec24_23Dec2017,q_IW2_VV_sec24_23Dec2017,i_IW2_VV_sec25_04Jan2018,q_IW2_VV_sec25_04Jan2018,i_IW2_VV_sec26_16Jan2018,q_IW2_VV_sec26_16Jan2018,i_IW2_VV_sec27_28Jan2018,q_IW2_VV_sec27_28Jan2018,i_IW2_VV_sec28_09Feb2018,q_IW2_VV_sec28_09Feb2018,i_IW2_VV_sec29_21Feb2018,q_IW2_VV_sec29_21Feb2018,i_IW2_VV_sec30_05Mar2018,q_IW2_VV_sec30_05Mar2018,i_IW2_VV_sec31_17Mar2018,q_IW2_VV_sec31_17Mar2018,i_IW2_VV_sec32_29Mar2018,q_IW2_VV_sec32_29Mar2018,i_IW2_VV_sec33_10Apr2018,q_IW2_VV_sec33_10Apr2018,i_IW2_VV_sec34_22Apr2018,q_IW2_VV_sec34_22Apr2018,i_IW2_VV_sec35_04May2018,q_IW2_VV_sec35_04May2018,i_IW2_VV_sec36_16May2018,q_IW2_VV_sec36_16May2018,i_IW2_VV_sec37_28May2018,q_IW2_VV_sec37_28May2018,i_IW2_VV_sec38_09Jun2018,q_IW2_VV_sec38_09Jun2018,i_IW2_VV_sec39_21Jun2018,q_IW2_VV_sec39_21Jun2018,i_IW2_VV_sec40_03Jul2018,q_IW2_VV_sec40_03Jul2018,i_IW2_VV_sec41_15Jul2018,q_IW2_VV_sec41_15Jul2018,i_IW2_VV_sec42_27Jul2018,q_IW2_VV_sec42_27Jul2018,i_IW2_VV_sec43_08Aug2018,q_IW2_VV_sec43_08Aug2018,i_IW2_VV_sec44_20Aug2018,q_IW2_VV_sec44_20Aug2018,i_IW2_VV_sec45_01Sep2018,q_IW2_VV_sec45_01Sep2018,i_IW2_VV_sec46_13Sep2018,q_IW2_VV_sec46_13Sep2018,i_IW2_VV_sec47_25Sep2018,q_IW2_VV_sec47_25Sep2018,i_IW2_VV_sec48_07Oct2018,q_IW2_VV_sec48_07Oct2018</sourceBands>
+    </parameters>
+  </node>
+  <node id="Enhanced-Spectral-Diversity">
+    <operator>Enhanced-Spectral-Diversity</operator>
+    <sources>
+      <sourceProduct refid="BandSelect"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"/>
+  </node>
+  <node id="TOPSAR-Deburst">
+    <operator>TOPSAR-Deburst</operator>
+    <sources>
+      <sourceProduct refid="Enhanced-Spectral-Diversity"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <selectedPolarisations>VV</selectedPolarisations>
+    </parameters>
+  </node>
+  <node id="Subset">
+    <operator>Subset</operator>
+    <sources>
+      <sourceProduct refid="TOPSAR-Deburst"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <geoRegion>POLYGON((-113.96 49.53, -113.83 49.53, -113.83 49.60, -113.96 49.60, -113.96 49.53))</geoRegion>
+      <subSamplingX>1</subSamplingX>
+      <subSamplingY>1</subSamplingY>
+      <fullSwath>false</fullSwath>
+      <copyMetadata>true</copyMetadata>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Subset"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_B_groups\B2_G1_Deb_Sub.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>

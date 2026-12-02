@@ -1,0 +1,68 @@
+<graph id="Graph">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_B1_gpt\Oldman_IW2_144dates_Stack.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="BandSelect">
+    <operator>BandSelect</operator>
+    <sources>
+      <sourceProduct refid="Read"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <sourceBands>i_IW2_VV_ref_21May2017,q_IW2_VV_ref_21May2017,i_IW2_VV_sec49_19Oct2018,q_IW2_VV_sec49_19Oct2018,i_IW2_VV_sec50_31Oct2018,q_IW2_VV_sec50_31Oct2018,i_IW2_VV_sec51_12Nov2018,q_IW2_VV_sec51_12Nov2018,i_IW2_VV_sec52_24Nov2018,q_IW2_VV_sec52_24Nov2018,i_IW2_VV_sec53_06Dec2018,q_IW2_VV_sec53_06Dec2018,i_IW2_VV_sec54_18Dec2018,q_IW2_VV_sec54_18Dec2018,i_IW2_VV_sec55_30Dec2018,q_IW2_VV_sec55_30Dec2018,i_IW2_VV_sec56_11Jan2019,q_IW2_VV_sec56_11Jan2019,i_IW2_VV_sec57_23Jan2019,q_IW2_VV_sec57_23Jan2019,i_IW2_VV_sec58_04Feb2019,q_IW2_VV_sec58_04Feb2019,i_IW2_VV_sec59_16Feb2019,q_IW2_VV_sec59_16Feb2019,i_IW2_VV_sec60_12Mar2019,q_IW2_VV_sec60_12Mar2019,i_IW2_VV_sec61_24Mar2019,q_IW2_VV_sec61_24Mar2019,i_IW2_VV_sec62_05Apr2019,q_IW2_VV_sec62_05Apr2019,i_IW2_VV_sec63_17Apr2019,q_IW2_VV_sec63_17Apr2019,i_IW2_VV_sec64_29Apr2019,q_IW2_VV_sec64_29Apr2019,i_IW2_VV_sec65_11May2019,q_IW2_VV_sec65_11May2019,i_IW2_VV_sec66_23May2019,q_IW2_VV_sec66_23May2019,i_IW2_VV_sec67_04Jun2019,q_IW2_VV_sec67_04Jun2019,i_IW2_VV_sec68_16Jun2019,q_IW2_VV_sec68_16Jun2019,i_IW2_VV_sec69_28Jun2019,q_IW2_VV_sec69_28Jun2019,i_IW2_VV_sec70_10Jul2019,q_IW2_VV_sec70_10Jul2019,i_IW2_VV_sec71_22Jul2019,q_IW2_VV_sec71_22Jul2019,i_IW2_VV_sec72_03Aug2019,q_IW2_VV_sec72_03Aug2019,i_IW2_VV_sec73_15Aug2019,q_IW2_VV_sec73_15Aug2019,i_IW2_VV_sec74_27Aug2019,q_IW2_VV_sec74_27Aug2019,i_IW2_VV_sec75_08Sep2019,q_IW2_VV_sec75_08Sep2019,i_IW2_VV_sec76_20Sep2019,q_IW2_VV_sec76_20Sep2019,i_IW2_VV_sec77_02Oct2019,q_IW2_VV_sec77_02Oct2019,i_IW2_VV_sec78_14Oct2019,q_IW2_VV_sec78_14Oct2019,i_IW2_VV_sec79_26Oct2019,q_IW2_VV_sec79_26Oct2019,i_IW2_VV_sec80_07Nov2019,q_IW2_VV_sec80_07Nov2019,i_IW2_VV_sec81_19Nov2019,q_IW2_VV_sec81_19Nov2019,i_IW2_VV_sec82_01Dec2019,q_IW2_VV_sec82_01Dec2019,i_IW2_VV_sec83_13Dec2019,q_IW2_VV_sec83_13Dec2019,i_IW2_VV_sec84_25Dec2019,q_IW2_VV_sec84_25Dec2019,i_IW2_VV_sec85_06Jan2020,q_IW2_VV_sec85_06Jan2020,i_IW2_VV_sec86_18Jan2020,q_IW2_VV_sec86_18Jan2020,i_IW2_VV_sec87_30Jan2020,q_IW2_VV_sec87_30Jan2020,i_IW2_VV_sec88_11Feb2020,q_IW2_VV_sec88_11Feb2020,i_IW2_VV_sec89_23Feb2020,q_IW2_VV_sec89_23Feb2020,i_IW2_VV_sec90_06Mar2020,q_IW2_VV_sec90_06Mar2020,i_IW2_VV_sec91_18Mar2020,q_IW2_VV_sec91_18Mar2020,i_IW2_VV_sec92_30Mar2020,q_IW2_VV_sec92_30Mar2020,i_IW2_VV_sec93_11Apr2020,q_IW2_VV_sec93_11Apr2020,i_IW2_VV_sec94_23Apr2020,q_IW2_VV_sec94_23Apr2020,i_IW2_VV_sec95_05May2020,q_IW2_VV_sec95_05May2020,i_IW2_VV_sec96_17May2020,q_IW2_VV_sec96_17May2020</sourceBands>
+    </parameters>
+  </node>
+  <node id="Enhanced-Spectral-Diversity">
+    <operator>Enhanced-Spectral-Diversity</operator>
+    <sources>
+      <sourceProduct refid="BandSelect"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"/>
+  </node>
+  <node id="TOPSAR-Deburst">
+    <operator>TOPSAR-Deburst</operator>
+    <sources>
+      <sourceProduct refid="Enhanced-Spectral-Diversity"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <selectedPolarisations>VV</selectedPolarisations>
+    </parameters>
+  </node>
+  <node id="Subset">
+    <operator>Subset</operator>
+    <sources>
+      <sourceProduct refid="TOPSAR-Deburst"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <geoRegion>POLYGON((-113.96 49.53, -113.83 49.53, -113.83 49.60, -113.96 49.60, -113.96 49.53))</geoRegion>
+      <subSamplingX>1</subSamplingX>
+      <subSamplingY>1</subSamplingY>
+      <fullSwath>false</fullSwath>
+      <copyMetadata>true</copyMetadata>
+    </parameters>
+  </node>
+  <node id="BandSelect(2)">
+    <operator>BandSelect</operator>
+    <sources>
+      <sourceProduct refid="Subset"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <sourceBands>i_IW2_VV_sec49_19Oct2018,q_IW2_VV_sec49_19Oct2018,i_IW2_VV_sec50_31Oct2018,q_IW2_VV_sec50_31Oct2018,i_IW2_VV_sec51_12Nov2018,q_IW2_VV_sec51_12Nov2018,i_IW2_VV_sec52_24Nov2018,q_IW2_VV_sec52_24Nov2018,i_IW2_VV_sec53_06Dec2018,q_IW2_VV_sec53_06Dec2018,i_IW2_VV_sec54_18Dec2018,q_IW2_VV_sec54_18Dec2018,i_IW2_VV_sec55_30Dec2018,q_IW2_VV_sec55_30Dec2018,i_IW2_VV_sec56_11Jan2019,q_IW2_VV_sec56_11Jan2019,i_IW2_VV_sec57_23Jan2019,q_IW2_VV_sec57_23Jan2019,i_IW2_VV_sec58_04Feb2019,q_IW2_VV_sec58_04Feb2019,i_IW2_VV_sec59_16Feb2019,q_IW2_VV_sec59_16Feb2019,i_IW2_VV_sec60_12Mar2019,q_IW2_VV_sec60_12Mar2019,i_IW2_VV_sec61_24Mar2019,q_IW2_VV_sec61_24Mar2019,i_IW2_VV_sec62_05Apr2019,q_IW2_VV_sec62_05Apr2019,i_IW2_VV_sec63_17Apr2019,q_IW2_VV_sec63_17Apr2019,i_IW2_VV_sec64_29Apr2019,q_IW2_VV_sec64_29Apr2019,i_IW2_VV_sec65_11May2019,q_IW2_VV_sec65_11May2019,i_IW2_VV_sec66_23May2019,q_IW2_VV_sec66_23May2019,i_IW2_VV_sec67_04Jun2019,q_IW2_VV_sec67_04Jun2019,i_IW2_VV_sec68_16Jun2019,q_IW2_VV_sec68_16Jun2019,i_IW2_VV_sec69_28Jun2019,q_IW2_VV_sec69_28Jun2019,i_IW2_VV_sec70_10Jul2019,q_IW2_VV_sec70_10Jul2019,i_IW2_VV_sec71_22Jul2019,q_IW2_VV_sec71_22Jul2019,i_IW2_VV_sec72_03Aug2019,q_IW2_VV_sec72_03Aug2019,i_IW2_VV_sec73_15Aug2019,q_IW2_VV_sec73_15Aug2019,i_IW2_VV_sec74_27Aug2019,q_IW2_VV_sec74_27Aug2019,i_IW2_VV_sec75_08Sep2019,q_IW2_VV_sec75_08Sep2019,i_IW2_VV_sec76_20Sep2019,q_IW2_VV_sec76_20Sep2019,i_IW2_VV_sec77_02Oct2019,q_IW2_VV_sec77_02Oct2019,i_IW2_VV_sec78_14Oct2019,q_IW2_VV_sec78_14Oct2019,i_IW2_VV_sec79_26Oct2019,q_IW2_VV_sec79_26Oct2019,i_IW2_VV_sec80_07Nov2019,q_IW2_VV_sec80_07Nov2019,i_IW2_VV_sec81_19Nov2019,q_IW2_VV_sec81_19Nov2019,i_IW2_VV_sec82_01Dec2019,q_IW2_VV_sec82_01Dec2019,i_IW2_VV_sec83_13Dec2019,q_IW2_VV_sec83_13Dec2019,i_IW2_VV_sec84_25Dec2019,q_IW2_VV_sec84_25Dec2019,i_IW2_VV_sec85_06Jan2020,q_IW2_VV_sec85_06Jan2020,i_IW2_VV_sec86_18Jan2020,q_IW2_VV_sec86_18Jan2020,i_IW2_VV_sec87_30Jan2020,q_IW2_VV_sec87_30Jan2020,i_IW2_VV_sec88_11Feb2020,q_IW2_VV_sec88_11Feb2020,i_IW2_VV_sec89_23Feb2020,q_IW2_VV_sec89_23Feb2020,i_IW2_VV_sec90_06Mar2020,q_IW2_VV_sec90_06Mar2020,i_IW2_VV_sec91_18Mar2020,q_IW2_VV_sec91_18Mar2020,i_IW2_VV_sec92_30Mar2020,q_IW2_VV_sec92_30Mar2020,i_IW2_VV_sec93_11Apr2020,q_IW2_VV_sec93_11Apr2020,i_IW2_VV_sec94_23Apr2020,q_IW2_VV_sec94_23Apr2020,i_IW2_VV_sec95_05May2020,q_IW2_VV_sec95_05May2020,i_IW2_VV_sec96_17May2020,q_IW2_VV_sec96_17May2020</sourceBands>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="BandSelect(2)"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_B_groups\B2_G2_Deb_Sub.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>

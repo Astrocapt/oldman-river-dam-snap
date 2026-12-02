@@ -1,0 +1,63 @@
+<graph id="Graph">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_B_groups\B2_ALL_144dates_Deb_Sub.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="Subset">
+    <operator>Subset</operator>
+    <sources>
+      <sourceProduct refid="Read"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <geoRegion>POLYGON((-113.96 49.53, -113.83 49.53, -113.83 49.60, -113.96 49.60, -113.96 49.53))</geoRegion>
+      <subSamplingX>1</subSamplingX>
+      <subSamplingY>1</subSamplingY>
+      <fullSwath>false</fullSwath>
+      <copyMetadata>true</copyMetadata>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="Subset"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_C\Oldman_IW2_FULL_Stack_Deb_Sub.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="PhaseLinking">
+    <operator>PhaseLinking</operator>
+    <sources>
+      <sourceProduct refid="Subset"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <windowAzimuth>21</windowAzimuth>
+      <windowRange>7</windowRange>
+      <shpTest>KS</shpTest>
+      <shpAlpha>0.05</shpAlpha>
+      <shpMin>20</shpMin>
+      <estimator>EVD</estimator>
+      <referenceEpochDate/>
+      <tempCohMin>0.6</tempCohMin>
+      <coherenceBiasCorrection>false</coherenceBiasCorrection>
+      <outputTempCoherence>true</outputTempCoherence>
+      <outputShpCount>false</outputShpCount>
+    </parameters>
+  </node>
+  <node id="Write(2)">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="PhaseLinking"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_C\Oldman_IW2_FULL_Stack_Deb_Sub_PL.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>
