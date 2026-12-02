@@ -1,0 +1,7 @@
+Picked up _JAVA_OPTIONS: -Xmx60G -Dsnap.userdir=F:\Students\Glory\SNAP_userdir -Djava.io.tmpdir=F:\Students\Glory\SNAP_temp
+INFO: org.esa.snap.core.gpf.operators.tooladapter.ToolAdapterIO: Initializing external tool adapters
+INFO: org.esa.snap.core.util.EngineVersionCheckActivator: Please check regularly for new updates for the best SNAP experience.
+Executing processing graph
+...INFO: org.esa.snap.dataio.bigtiff.BigGeoTiffProductWriter: writing to output file F:\Students\Glory\Desending data\Stage_G\Oldman_IW2_FULL_SBAS_ref_TC_masked_WGS84_5m.tif
+.INFO: org.esa.snap.dataio.bigtiff.BigGeoTiffProductWriter: writing to output file F:\Students\Glory\Desending data\Stage_G\Oldman_IW2_FULL_SBAS_ref_TC_masked_WGS84_5m_DAM.tif
+10%....20%....30%....40%....50%....60%....70%....80%....90% done.

@@ -1,0 +1,31 @@
+<graph id="Graph">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_D\Oldman_IW2_FULL_ifg_Flt.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+  <node id="BatchSnaphuUnwrapOp">
+    <operator>BatchSnaphuUnwrapOp</operator>
+    <sources>
+      <sourceProduct refid="Read"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <snaphuProcessingLocation>${snaphuDir}</snaphuProcessingLocation>
+      <snaphuInstallLocation>${snaphuExe}</snaphuInstallLocation>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources>
+      <sourceProduct refid="BatchSnaphuUnwrapOp"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>F:\Students\Glory\Desending data\Stage_E\Oldman_IW2_FULL_unw_NOT_USED.dim</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>

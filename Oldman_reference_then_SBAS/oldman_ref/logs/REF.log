@@ -1,0 +1,36 @@
+Python 3.15.1, numpy: not installed (slower mode, still correct)
+SNAPHU folder : F:\snp\full\Oldman_IW2_FULL_ifg_Flt
+Pairs found   : 285
+Image size    : 2812 x 671 pixels
+Coherence files are stored as little-endian (their .hdr says otherwise; that is a SNAP labelling quirk)
+  coherence read 25 / 285
+  coherence read 50 / 285
+  coherence read 75 / 285
+  coherence read 100 / 285
+  coherence read 125 / 285
+  coherence read 150 / 285
+  coherence read 175 / 285
+  coherence read 200 / 285
+  coherence read 225 / 285
+  coherence read 250 / 285
+  coherence read 275 / 285
+  coherence read 285 / 285
+Reference area: 3971 pixels (0.21 % of the image) with mean coherence >= 0.700
+  referenced 25 / 285
+  referenced 50 / 285
+  referenced 75 / 285
+  referenced 100 / 285
+  referenced 125 / 285
+  referenced 150 / 285
+  referenced 175 / 285
+  referenced 200 / 285
+  referenced 225 / 285
+  referenced 250 / 285
+  referenced 275 / 285
+  referenced 285 / 285
+
+Offset removed per pair: mean 5.14 rad (22.7 mm), min -65.91, max 103.54 rad
+Pairs whose reference area is spread over more than pi rad (possible unwrapping errors there): 90 - see reference_offsets.csv
+Step F graph needs 285 files, 0 missing
+Done in 2.0 minutes. Referenced files: F:\snp\referenced
+Quality-check files: F:\snp\referenced_QC
